@@ -7,5 +7,22 @@ Skills pour Claude Code et claude.ai.
 | `grill-me` | Met un plan à l'épreuve, une question à la fois. | `/grill-me`, « challenge mon plan » |
 | `humanizer` | Retire les tics d'écriture IA d'un texte sans en changer le fond. | Automatique sur tout texte rédigé, ou `/humanizer` |
 | `notice` | Fait relire un document anonymisé par ChatGPT (Codex), Gemini (Antigravity) et Grok, puis compare leurs avis. Claude Code sous Windows uniquement : les trois outils doivent être installés et connectés sur le PC. | `/notice`, « trois avis » |
+| `find-skills` | Aide à trouver et installer d'autres skills. Vient de `vercel-labs/skills` (origine notée dans `skills-lock.json`). | « existe-t-il une skill pour… » |
 
 Chaque skill est dans `.agents/skills/<nom>/SKILL.md`. Le lien `.claude/skills/<nom>` permet à Claude Code de la trouver.
+
+## Installer sur un PC (Windows)
+
+Dans PowerShell :
+
+```powershell
+git clone https://github.com/thierrycosse-rgb/CLaude-Skill.git "$env:USERPROFILE\Documents\CLaude-Skill"
+```
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null; Copy-Item "$env:USERPROFILE\Documents\CLaude-Skill\.agents\skills\*" "$env:USERPROFILE\.claude\skills" -Recurse -Force
+```
+
+Pour une mise à jour : `git pull` dans le dossier du dépôt, puis relancer la seconde commande.
+Les réglages communs (`CLAUDE.md`, sous-agents) sont dans le dépôt
+[Claude-agents](https://github.com/thierrycosse-rgb/Claude-agents).
