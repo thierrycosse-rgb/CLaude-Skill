@@ -1,0 +1,6 @@
+Relis le document ci-dessous d'un œil critique. N'utilise aucun outil et ne modifie aucun fichier : réponds seulement par du texte.
+Donne ton avis en français, en 15 lignes maximum, sous ces 4 titres :
+1. Erreurs (calculs, faits, incohérences)
+2. Points flous ou manquants
+3. Points anormaux ou risqués (prix, clauses, code)
+4. Conseils concrets
