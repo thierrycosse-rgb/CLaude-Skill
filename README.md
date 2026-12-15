@@ -9,6 +9,12 @@ Skills pour Claude Code et claude.ai.
 | `find-skills` | Cherche un skill existant sur le catalogue skills.sh, le vérifie, puis l'installe : avec `npx skills` dans Claude Code, ou en préparant un .zip à importer sur claude.ai. | `/find-skills`, « existe-t-il un skill pour… » |
 | `notice` | Fait relire un document anonymisé par ChatGPT (Codex), Gemini (Antigravity) et Grok, puis compare leurs avis. Claude Code sous Windows uniquement : les trois outils doivent être installés et connectés sur le PC. | `/notice`, « trois avis » |
 
+## Mods
+
+| Mod | Rôle |
+|---|---|
+| `master-prompt` | Barre au-dessus de la saisie : bouton qui réécrit votre demande en prompt d'expert (Haiku) puis l'envoie, et anneaux des limites 5 h et 7 jours. Voir `plugins/master-prompt/README.md`. |
+
 Chaque skill est dans `.agents/skills/<nom>/SKILL.md`. Le lien `.claude/skills/<nom>` permet à Claude Code de la trouver.
 
 ## Installer sur un PC (Windows)

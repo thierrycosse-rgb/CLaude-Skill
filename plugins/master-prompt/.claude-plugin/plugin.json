@@ -1,0 +1,6 @@
+{
+  "name": "master-prompt",
+  "version": "0.1.0",
+  "description": "Barre au-dessus de la saisie : bouton Master Prompt (réécriture experte par Haiku puis envoi) et anneaux des limites 5 h et 7 jours.",
+  "types": "./types/index.d.ts"
+}
