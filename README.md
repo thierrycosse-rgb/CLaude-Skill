@@ -8,6 +8,7 @@ Skills pour Claude Code et claude.ai.
 | `humanizer` | Retire les tics d'écriture IA d'un texte sans en changer le fond. | Automatique sur tout texte rédigé, ou `/humanizer` |
 | `find-skills` | Cherche un skill existant sur le catalogue skills.sh, le vérifie, puis l'installe : avec `npx skills` dans Claude Code, ou en préparant un .zip à importer sur claude.ai. | `/find-skills`, « existe-t-il un skill pour… » |
 | `notice` | Fait relire un document anonymisé par ChatGPT (Codex), Gemini (Antigravity) et Grok, puis compare leurs avis. Claude Code sous Windows uniquement : les trois outils doivent être installés et connectés sur le PC. | `/notice`, « trois avis » |
+| `master-prompt` | Réécrit une demande en prompt d'expert (rôle, contexte, public, livrable, contraintes), la montre, puis l'exécute. Pour les discussions classiques, là où la barre du mod n'existe pas. | `/master-prompt <demande>`, « passe ça en prompt d'expert » |
 
 ## Mods
 
