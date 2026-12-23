@@ -1,11 +1,13 @@
 {
   "name": "claude-skill",
-  "owner": { "name": "thierrycosse-rgb" },
+  "owner": {
+    "name": "thierrycosse-rgb"
+  },
   "plugins": [
     {
       "name": "master-prompt",
       "source": "./plugins/master-prompt",
-      "description": "Barre au-dessus de la saisie : bouton Master Prompt (réécriture experte par Haiku puis envoi) et anneaux des limites 5 h et 7 jours."
+      "description": "Barre au-dessus de la saisie : anneaux des limites 5 h et 7 jours (% restant et heure de remise à zéro)."
     }
   ]
 }

@@ -14,7 +14,7 @@ Skills pour Claude Code et claude.ai.
 
 | Mod | Rôle |
 |---|---|
-| `master-prompt` | Barre au-dessus de la saisie : bouton qui réécrit votre demande en prompt d'expert (Haiku) puis l'envoie, et anneaux des limites 5 h et 7 jours. Voir `plugins/master-prompt/README.md`. |
+| `master-prompt` | Barre au-dessus de la saisie : anneaux des limites 5 h et 7 jours (% restant et heure de remise à zéro). Voir `plugins/master-prompt/README.md`. |
 
 Chaque skill est dans `.agents/skills/<nom>/SKILL.md`. Le lien `.claude/skills/<nom>` permet à Claude Code de la trouver.
 

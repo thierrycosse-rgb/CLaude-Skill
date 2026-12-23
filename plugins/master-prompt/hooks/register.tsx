@@ -1,24 +1,12 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, SessionRateLimit } from 'claude-code'
 
-import type { Limit, Limits, Status } from '../types'
+import type { Limit, Limits } from '../types'
 
 const limitsAtom = atom(
   { plugin: 'master-prompt', key: 'limits' } as const,
   { fiveHour: null, sevenDay: null } as Limits,
 )
-const statusAtom = atom({ plugin: 'master-prompt', key: 'status' } as const, 'idle' as Status)
-
-export const SYSTEM = `Réécris la demande en prompt d'expert, dans sa langue, sans changer ce que
-la personne veut et sans rien inventer. Structure-la ainsi :
-- Rôle : l'expert le plus adapté à la demande ;
-- Contexte et but : pour qui, pourquoi ;
-- Public : à qui s'adresse le résultat ;
-- À livrer : la forme, la longueur, le format attendus ;
-- Contraintes : ce qu'il faut respecter ou éviter ;
-- Étapes : seulement si l'ordre compte.
-Si une information manque, écris [à préciser : …] au lieu de l'inventer.
-Réponds uniquement avec le prompt réécrit.`
 
 /** Keeps the 5-hour and 7-day windows of what the last response reported. */
 export function toLimits(rateLimits: readonly SessionRateLimit[]): Limits {
@@ -74,41 +62,6 @@ async function refreshLimits($: EngineInterface, rateLimits?: readonly SessionRa
   await update($, limitsAtom, () => toLimits(windows))
 }
 
-async function masterPrompt($: EngineInterface) {
-  if ((await read($, statusAtom)) === 'rewriting') return
-  const { text } = await $.prompt.read()
-  const draft = text.trim()
-  if (draft === '') {
-    $.ui.toast('Master Prompt : la zone de saisie est vide.')
-    return
-  }
-
-  await update($, statusAtom, () => 'rewriting' as Status)
-  try {
-    const result = await $.model.complete({
-      model: 'haiku',
-      system: SYSTEM,
-      prompt: draft,
-      maxTokens: 2048,
-    })
-    if (!result.isAnswered || result.text.trim() === '') {
-      const why = result.isAnswered ? 'réponse vide' : result.reason
-      $.ui.toast(`Master Prompt : réécriture impossible (${why}). Rien n'a été envoyé.`)
-      return
-    }
-    await $.prompt.fill({ text: '', mode: 'replace' })
-    await $.prompt.submit({
-      text: result.text.trim(),
-      asUser: true,
-      consent: 'Clic sur le bouton Master Prompt',
-    })
-  } catch (error) {
-    $.ui.toast(`Master Prompt : erreur (${String(error)}). Rien n'a été envoyé.`)
-  } finally {
-    await update($, statusAtom, () => 'idle' as Status)
-  }
-}
-
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
@@ -131,9 +84,8 @@ export const register: Register = on => {
     if (e.props.hasSurvey) return next(e)
 
     const limits = await read($, limitsAtom)
-    const status = await read($, statusAtom)
     const ui = $.ui.resolve(e)
-    const { Box, Button, Text, Progress } = ui
+    const { Box, Text, Progress } = ui
     const isDesktop = e.surface === 'desktop'
 
     const ring = (name: string, limit: Limit | null, withDay: boolean) => {
@@ -175,16 +127,8 @@ export const register: Register = on => {
       )
     }
 
-    const isBusy = status === 'rewriting'
-
     return (
       <Box flexDirection="row" gap={2} alignItems="center" flexWrap="wrap">
-        <Button
-          key="master"
-          label={isBusy ? 'Réécriture…' : 'Master Prompt'}
-          variant="primary"
-          onPress={() => masterPrompt($)}
-        />
         {ring('5 h', limits.fiveHour, false)}
         {ring('7 j', limits.sevenDay, true)}
       </Box>
